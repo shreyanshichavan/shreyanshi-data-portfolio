@@ -577,7 +577,7 @@
 
             <nav>
                 <a href="#skills">Skills</a>
-                <a href="#project">Project</a>
+                <a href="#project">Projects</a>
                 <a href="#insights">Insights</a>
                 <a href="#contact">Contact</a>
 
@@ -854,12 +854,52 @@
 
         </section>
 
+        <!-- E-COMMERCE PROJECT -->
+        <section class="section" id="ecommerce-project">
+            <div class="label">03 / FEATURED PROJECT</div>
+            <h2>E-commerce Product Analytics</h2>
+            <div class="project">
+                <div>
+                    <p>
+                        An end-to-end analytics project exploring sales,
+                        customer conversion, retention and A/B testing
+                        across 40,000 synthetic activity events.
+                    </p>
+                    <div class="chips">
+                        <span>Python</span>
+                        <span>PostgreSQL</span>
+                        <span>Power BI</span>
+                    </div>
+                    <div class="stats">
+                        <div class="tile"><small>Activity events</small><strong>40,000</strong></div>
+                        <div class="tile"><small>Analysis period</small><strong>6 months</strong></div>
+                        <div class="tile"><small>Report pages</small><strong>3</strong></div>
+                    </div>
+                    <div class="actions">
+                        <a class="primary"
+                           href="https://github.com/shreyanshichavan/Ecommerce_Product_Analytics"
+                           target="_blank" rel="noopener noreferrer">
+                            View GitHub Project ↗
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <button class="preview" id="ecommerce-preview"
+                            aria-label="Enlarge e-commerce dashboard">
+                        <img src="ecommerce-dashboard.png"
+                             alt="E-commerce Sales and Product Performance dashboard">
+                    </button>
+                    <p>Click dashboard to enlarge</p>
+                </div>
+            </div>
+        </section>
+
         <!-- BUSINESS INSIGHTS -->
 
         <section class="section" id="insights">
 
             <div class="label">
-                03 / BUSINESS FINDINGS
+                04 / BUSINESS FINDINGS
             </div>
 
             <h2>Key Insights</h2>
@@ -935,7 +975,7 @@
         <section class="contact" id="contact">
 
             <div class="label">
-                04 / CONTACT
+                05 / CONTACT
             </div>
 
             <h2>Let's Connect.</h2>
@@ -1391,11 +1431,16 @@
 
             document.getElementById("viewer");
 
-        document
-
-            .getElementById("preview")
-
-            .onclick = () => viewer.showModal();
+        const viewerImage = viewer.querySelector("img");
+        function openDashboard(src, alt) {
+            viewerImage.src = src;
+            viewerImage.alt = alt;
+            viewer.showModal();
+        }
+        document.getElementById("preview").onclick = () =>
+            openDashboard("dashboard.png", "Retail Sales Analytics Power BI Dashboard");
+        document.getElementById("ecommerce-preview").onclick = () =>
+            openDashboard("ecommerce-dashboard.png", "E-commerce Sales Dashboard");
 
         document
 
